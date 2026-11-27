@@ -1,0 +1,35 @@
+name: Aquarium
+
+on:
+  schedule:
+    # just after midnight UTC, so it reflects the day that just ended
+    - cron: "20 0 * * *"
+  workflow_dispatch:
+  push:
+    paths: [aquarium.py, .github/workflows/aquarium.yml]
+
+permissions:
+  contents: write
+
+concurrency: aquarium
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install pillow==12.3.0
+      - run: python aquarium.py --login "${{ github.repository_owner }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Commit if the picture changed
+        run: |
+          git add aquarium.gif
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet --message "aquarium: redraw"
+          git push --quiet
