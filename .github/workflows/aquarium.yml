@@ -6,7 +6,7 @@ on:
     - cron: "20 0 * * *"
   workflow_dispatch:
   push:
-    paths: [aquarium.py, .github/workflows/aquarium.yml]
+    paths: [.github/workflows/aquarium.yml]
 
 permissions:
   contents: write
@@ -18,13 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-python@v6
+      - uses: c7xto/Koi-Aquarium@v1
         with:
-          python-version: "3.13"
-      - run: pip install pillow==12.3.0
-      - run: python aquarium.py --login "${{ github.repository_owner }}"
-        env:
-          GH_TOKEN: ${{ github.token }}
+          theme: japanese
       - name: Commit if the picture changed
         run: |
           git add aquarium.gif
