@@ -21,6 +21,17 @@ jobs:
       - uses: c7xto/Koi-Aquarium@v1
         with:
           theme: japanese
+
+          # Switches: change true or false
+          creatures: true
+          sign: true
+          evolution: true
+          streak-rewards: true
+          show-decor: true
+          show-rocks: true
+          show-plants: true
+          show-flowers: true
+          show-bubbles: true
       - name: Commit if the picture changed
         run: |
           git add aquarium.gif
